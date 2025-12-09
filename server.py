@@ -12,6 +12,16 @@ from http.server import HTTPServer, SimpleHTTPRequestHandler
 from tkinter import Tk, scrolledtext, Button, Label, Entry, StringVar, ttk, messagebox, filedialog, Checkbutton, BooleanVar
 from tkinter.constants import BOTH, END, N, S, E, W
 
+
+def resource_path(relative_path):
+    """ Get absolute path to resource """
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+
+    return os.path.join(base_path, relative_path)
+
 class HTTPRequestHandler(SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         """Override to capture log messages for our GUI"""
@@ -83,6 +93,13 @@ class HTTPServerGUI:
         self.root = root
         self.root.title("Python HTTP/HTTPS Server - Developed By: Jean-Claude (.Com)")
         self.root.geometry("1000x700")
+        
+        # Set window icon
+        try:
+            icon_path = resource_path('icon.ico')
+            self.root.iconbitmap(icon_path)
+        except Exception as e:
+            log_queue.put(f"Could not load window icon: {e}\n")
         
         # Server control variables
         self.server_thread = None
